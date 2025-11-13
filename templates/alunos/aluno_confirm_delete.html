@@ -1,0 +1,11 @@
+{% extends 'alunos/base.html' %}
+{% block title %}Confirmar Exclusão{% endblock %}
+{% block content %}
+<h1>Confirmar Exclusão</h1>
+<p>Tem certeza que deseja excluir o aluno <strong>{{ aluno.nome }}</strong>?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    <a href="{% url 'alunos:detalhe' aluno.pk %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'alunos/base.html' %}
+
+{% block title %}Detalhes do Aluno{% endblock %}
+
+{% block content %}
+<h1>Detalhes do Aluno</h1>
+
+<ul class="list-group">
+    <li class="list-group-item"><strong>Nome:</strong> {{ aluno.nome }}</li>
+    <li class="list-group-item"><strong>Matrícula:</strong> {{ aluno.matricula }}</li>
+    <li class="list-group-item"><strong>Criado em:</strong> {{ aluno.criado_em|date:"d/m/Y H:i" }}</li>
+</ul>
+
+<br>
+<a href="{% url 'alunos:editar' aluno.pk %}" class="btn btn-warning">Editar</a>
+<a href="{% url 'alunos:excluir' aluno.pk %}" class="btn btn-danger">Excluir</a>
+<a href="{% url 'alunos:lista' %}" class="btn btn-secondary">Voltar</a>
+{% endblock %}
